@@ -1,7 +1,7 @@
 import "./Checkout.css"
 import "./checkout-header.css"
-import axios from "axios";
-import {  useEffect, useState } from "react";
+import axios, { getAdapter } from "axios";
+import { useEffect, useState } from "react";
 
 import { CheckoutHeader } from "./CheckoutHeader.jsx";
 import { CheckoutHome } from "./CheckoutHome.jsx";
@@ -12,13 +12,16 @@ export function CheckoutPage({ cart }) {
     const [paymentSummary, setPeymentSummary] = useState(null);
 
     useEffect(() => {
-        axios.get("/api/delivery-options?expand=estimatedDeliveryTime").then(respons => {
-            setDeliveryOptions(respons.data);
-        });
+        const getHomeData = async () => {
+            let response = await axios.get("/api/delivery-options?expand=estimatedDeliveryTime")
+            setDeliveryOptions(response.data);
 
-        axios.get("/api/payment-summary").then((respons) => {
-            setPeymentSummary(respons.data);
-        });
+
+            response = await axios.get("/api/payment-summary")
+            setPeymentSummary(response.data);
+
+        }
+        getHomeData();
     }, []);
 
 

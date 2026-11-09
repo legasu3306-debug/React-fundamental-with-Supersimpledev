@@ -3,16 +3,19 @@ import { Header } from "../components/Header.jsx";
 import axios from 'axios'
 import { useState, useEffect, Fragment } from 'react'
 import dayjs from "dayjs";
-import { formatMoney } from "../../utils/money.js"; 
+import { formatMoney } from "../../utils/money.js";
 
 
 export function Orders({ cart }) {
     const [orders, setOrders] = useState([]);
 
     useEffect(() => {
-        axios.get("/api/orders?expand=products").then((response) => {
-            setOrders(response.data);
-        });
+        const getHomeData = async () => {
+            const response = await axios.get("/api/orders?expand=products");
+                setOrders(response.data);
+        }
+
+        getHomeData();
     }, []);
 
 
