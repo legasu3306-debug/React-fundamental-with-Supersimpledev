@@ -1,7 +1,7 @@
-import { HomePage } from "./pages/Homepage";
+import { HomePage } from "./pages/home/Homepage";
 import { Routes, Route } from 'react-router';
-import { CheckoutPage } from "./pages/CheckoutPage";
-import { Orders } from "./pages/OrdersPage";
+import { CheckoutPage } from "./pages/Checkout/CheckoutPage";
+import { Orders } from "./pages/Orders/OrdersPage";
 import { Tracking } from "./pages/TrackingPage";
 import { useEffect, useState } from "react";
 import axios from "axios";
