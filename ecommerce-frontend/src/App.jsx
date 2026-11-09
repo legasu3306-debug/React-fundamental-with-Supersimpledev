@@ -1,6 +1,6 @@
 import { HomePage } from "./pages/Homepage";
 import { Routes, Route } from 'react-router';
-import { CheckoutPage } from "./pages/CheckoutPage"; 
+import { CheckoutPage } from "./pages/CheckoutPage";
 import { Orders } from "./pages/OrdersPage";
 import { Tracking } from "./pages/TrackingPage";
 import { useEffect, useState } from "react";
@@ -12,7 +12,7 @@ function App() {
       setCart(response.data);
     });
 
-  },[]);
+  }, []);
 
   return (<>
     <Routes>
@@ -20,7 +20,7 @@ function App() {
       <Route path="checkout" element={
         <CheckoutPage cart={cart} />} />
       <Route path="orders" element={
-        <Orders />} />
+        <Orders cart={cart} />} />
       <Route path="tracking" element={
         <Tracking />} />
 
