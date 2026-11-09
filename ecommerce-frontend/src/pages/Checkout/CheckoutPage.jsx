@@ -28,7 +28,7 @@ export function CheckoutPage({ cart }) {
     return (
         <>
             <title>Checkout</title>
-            <CheckoutHeader />
+            <CheckoutHeader paymentSummary={paymentSummary} />
 
             <CheckoutHome paymentSummary={paymentSummary} deliveryOptions={deliveryOptions} cart={cart} />
 

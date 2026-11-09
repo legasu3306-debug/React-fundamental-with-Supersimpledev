@@ -5,7 +5,7 @@ import { Header } from "../components/Header.jsx";
 import { formatMoney } from "../../utils/money.js";
 import { ProductsGrid } from "./ProductsGrid.jsx";
 
-export function HomePage({ cart }) {
+export function HomePage({ cart, loadCart }) {
     const [products, setProducts] = useState([]);
 
 
@@ -14,7 +14,6 @@ export function HomePage({ cart }) {
             const response = await axios.get("/api/products");
             setProducts(response.data);
         }
-
         getHomeData();
     }, []);
 
@@ -23,12 +22,12 @@ export function HomePage({ cart }) {
     return (
         <>
             <title>Ecommerce</title>
-            <Header cart={cart} />
+            <Header cart={cart}  />
 
 
             <div className="home-page">
 
-                <ProductsGrid products={products} />
+                <ProductsGrid loadCart={loadCart} products={products} />
 
             </div>
         </>
