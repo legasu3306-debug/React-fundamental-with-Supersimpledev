@@ -1,11 +1,25 @@
 import "./header.css"
-import { useEffect,useState } from "react";
+import {  useState } from "react";
+import { useNavigate } from "react-router";
+export function Header({ cart }) {
+    const navigate = useNavigate();
 
-export function Header({cart}) {
+    const [searchInput, setSearchInput] = useState(null);
+
+
+    const whenSearchButtonCliced = (event) => {
+        navigate(`/?search=${searchInput}`);
+    }
+    const searchInputOnChage = (event) => {
+
+        setSearchInput(event.target.value);
+    }
+
     let totalQuantity = 0;
     cart.forEach(cartItem => {
         totalQuantity += cartItem.quantity;
     });
+
     return (
         <>
             <div className="header">
@@ -19,9 +33,9 @@ export function Header({cart}) {
                 </div>
 
                 <div className="middle-section">
-                    <input className="search-bar" type="text" placeholder="Search" />
+                    <input onChange={searchInputOnChage} className="search-bar" type="text" placeholder="Search" />
 
-                    <button className="search-button">
+                    <button className="search-button" onClick={whenSearchButtonCliced}>
                         <img className="search-icon" src="images/icons/search-icon.png" />
                     </button>
                 </div>

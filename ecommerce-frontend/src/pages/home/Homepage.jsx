@@ -2,11 +2,35 @@ import "./HomePage.css";
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { Header } from "../components/Header.jsx";
-import { formatMoney } from "../../utils/money.js";
 import { ProductsGrid } from "./ProductsGrid.jsx";
+import { useSearchParams } from "react-router";
 
 export function HomePage({ cart, loadCart }) {
     const [products, setProducts] = useState([]);
+    const [searchParams] = useSearchParams();
+    const search = searchParams.get("search")
+    const [searchResponse, setSearchResponse] = useState(null);
+
+
+    useEffect(() => {
+        if (search) {
+            const getSearchResult = async () => {
+                const response = await axios.get(`/api/products?search=${search}`);
+                setSearchResponse(response.data);
+                return
+            }
+
+            getSearchResult();
+
+        }
+    }, [search]);
+    
+    
+    
+    
+
+
+
 
 
     useEffect(() => {
@@ -22,7 +46,7 @@ export function HomePage({ cart, loadCart }) {
     return (
         <>
             <title>Ecommerce</title>
-            <Header cart={cart}  />
+            <Header cart={cart} />
 
 
             <div className="home-page">
