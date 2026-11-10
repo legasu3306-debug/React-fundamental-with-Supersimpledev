@@ -11,7 +11,7 @@ export function CheckoutHome({ paymentSummary, deliveryOptions, cart, loadCart }
             <div className="checkout-grid">
                 <OrederSummary cart={cart} loadCart={loadCart} deliveryOptions={deliveryOptions} />
 
-                <PaymentSummary  paymentSummary={paymentSummary} />
+                <PaymentSummary  paymentSummary={paymentSummary} loadCart={loadCart} />
 
             </div>
         </div>

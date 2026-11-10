@@ -18,10 +18,14 @@ export function OrederSummary({ cart, deliveryOptions, loadCart }) {
                     loadCart();
                 }
 
-                const updateCartItems = async () => {
-                    
-                    await axios(``)
-                }
+                /* const updateCartItems = async () => {
+
+                    await axios(`/api/cart-items/${cartItem.productId}`, {
+                        quantity: cartItem.quantity,
+                        deliveryOptionId: selectDeliveryOption.id,
+                    });
+                    loadCart();
+                } */
                 return (
                     <div key={cartItem.productId} className="cart-item-container">
                         <div className="delivery-date">
@@ -41,10 +45,10 @@ export function OrederSummary({ cart, deliveryOptions, loadCart }) {
                                     <span>
                                         Quantity: <span className="quantity-label">{cartItem.quantity}</span>
                                     </span>
-                                    <span className="update-quantity-link link-primary" onClick={updateCartItems}>
+                                    <span className="update-quantity-link link-primary" /* onClick={updateCartItems} */>
                                         Update
                                     </span>
-                                    <span onClick={deleteCartItems } className="delete-quantity-link link-primary">
+                                    <span onClick={deleteCartItems} className="delete-quantity-link link-primary">
                                         Delete
                                     </span>
                                 </div>
